@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Fhemmie ❤️</title>
+    <style>
+        :root {
+            --rose-red: #e63946;
+            --rose-pink: #ff4d6d;
+            --daisy-white: #ffffff;
+            --daisy-center: #ffb703;
+            --stem-green: #2d6a4f;
+            --bg-gradient: linear-gradient(180deg, #fff0f3 0%, #ffccd5 100%);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #garden {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(248, 203, 203, 0.95);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgb(255, 172, 172);
+            width: 90%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transition: all 0.5s ease;
+        }
+
+        /* Scroller Styling */
+        .container::-webkit-scrollbar { width: 6px; }
+        .container::-webkit-scrollbar-thumb { background: var(--rose-pink); border-radius: 10px; }
+
+        .flower-bg { position: absolute; display: flex; justify-content: center; opacity: 0.5; }
+        .petal-bg {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+        }
+
+        h1 { color: #d90429; font-size: 1.7rem; margin-bottom: 15px; }
+        
+        button {
+            background: var(--rose-red);
+            color: white;
+            border: none;
+            padding: 14px 38px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        button:hover { transform: scale(1.05); background: #b9041b; }
+
+        #message {
+            display: none;
+            text-align: left;
+            line-height: 1.6;
+            color: #333;
+            animation: fadeIn 0.8s forwards;
+            font-size: 1rem;
+        }
+
+        .signature { margin-top: 20px; font-weight: bold; color: #d90429; font-style: italic;}
+
+        #big-heart {
+            display: none;
+            font-size: 90px;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+            margin: 30px 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        /* Bouquet Styling */
+        #flower-bouquet {
+            display: none;
+            position: relative;
+            height: 380px; /* Increased to make flowers visible */
+            width: 100%;
+            margin-top: 20px;
+            animation: fadeIn 1.2s forwards;
+        }
+
+        .bouquet-flower {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform-origin: bottom center;
+            z-index: 2;
+        }
+
+        .stem-b {
+            width: 5px;
+            height: 200px;
+            background: var(--stem-green);
+            border-radius: 3px;
+        }
+
+        .rose-b {
+            width: 38px;
+            height: 38px;
+            background: var(--rose-red);
+            border-radius: 50%;
+            position: absolute;
+            top: -32px;
+            left: -16px;
+            box-shadow: inset -5px -5px 12px rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .daisy-b {
+            width: 14px;
+            height: 14px;
+            background: var(--daisy-center);
+            border-radius: 50%;
+            position: absolute;
+            top: -22px;
+            left: -5px;
+        }
+        .daisy-b::after {
+            content: '';
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            top: -12px;
+            left: -12px;
+            border: 5px dotted var(--daisy-white);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="garden"></div>
+
+    <div class="container" id="main-card">
+        <h1 id="title">A Message for You</h1>
+        <button id="bloom-btn" onclick="showLetter()">Open My Letter ❤️</button>
+        
+        <div id="message">
+            <p><em>February 14, 2026</em></p>
+            <p><strong>My Dearest Fhemmie,</strong></p>
+            
+            <div style="margin: 20px 0;">
+                As I was sitting down to write this, I realized that I don’t say it nearly enough: 
+                you are the best part of my day, every single day.
+                <br><br>
+                Usually, Valentine’s Day is about the big gestures and the fancy plans, but when I 
+                think about why I love you, it’s actually the small things that come to mind first. 
+                It’s the way you always know exactly how to make me smile and the peace I feel 
+                just knowing you’re in the same room as me.
+                <br><br>
+                Thank you for being my person. Thank you for the patience you show me, the way you 
+                challenge me to be better, and for making even the most "boring" Tuesdays feel like 
+                an adventure. You’ve seen me at my best and my worst, and yet, you’re still the one 
+                standing right here. That is a gift I never take for granted.
+                <br><br>
+                I’m so lucky to be the one walking through life by your side.
+            </div>
+
+            <p>Happy Valentine’s Day, Fhem. Here’s to many more years of us.</p>
+            
+            <div class="signature">
+                With all my love,<br>
+                Chassy Dwayne V. Eduarte
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="startHeartSequence()">Next ❤️</button>
+            </div>
+        </div>
+
+        <div id="big-heart" onclick="explodeToFlowers()">❤️</div>
+
+        <div id="flower-bouquet">
+            <h2 id="bouquet-text" style="position:absolute; bottom:10px; width:100%; color:#d90429; font-size: 1.4rem;">A Bouquet of Flowers for You!</h2>
+        </div>
+    </div>
+
+    <script>
+        const garden = document.getElementById('garden');
+        const bgColors = ['#e63946', '#ff4d6d', '#ff758f', '#ff85a2', '#ffffff'];
+
+        function createBgFlower(x, y) {
+            const flower = document.createElement('div');
+            flower.className = 'flower-bg';
+            flower.style.left = x + '%';
+            flower.style.top = y + '%';
+            for(let i=0; i<5; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal-bg';
+                petal.style.background = bgColors[Math.floor(Math.random() * bgColors.length)];
+                petal.style.transform = `rotate(${i * 72}deg) translate(7px)`;
+                flower.appendChild(petal);
+            }
+            garden.appendChild(flower);
+        }
+
+        // Fill background
+        for (let i = 0; i < 25; i++) createBgFlower(Math.random() * 95, Math.random() * 95);
+
+        function showLetter() {
+            document.getElementById('bloom-btn').classList.add('hidden');
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('title').innerText = "My Letter";
+        }
+
+        function startHeartSequence() {
+            document.getElementById('message').classList.add('hidden');
+            document.getElementById('title').innerText = "Click the Heart";
+            document.getElementById('big-heart').style.display = 'block';
+        }
+
+        function explodeToFlowers() {
+            const heart = document.getElementById('big-heart');
+            heart.innerText = "✨";
+            
+            setTimeout(() => {
+                heart.style.display = 'none';
+                document.getElementById('title').innerText = "Specifically for you...";
+                const bouquet = document.getElementById('flower-bouquet');
+                bouquet.style.display = 'block';
+                
+                // Create exactly 14 flowers
+                for (let i = 0; i < 14; i++) {
+                    const fContainer = document.createElement('div');
+                    fContainer.className = 'bouquet-flower';
+                    
+                    // Fan angles from -50 to 50 degrees
+                    const angle = -50 + (i * 7.7); 
+                    fContainer.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+                    
+                    const stem = document.createElement('div');
+                    stem.className = 'stem-b';
+                    stem.style.height = (180 + Math.random() * 50) + 'px'; // Varied heights
+                    
+                    const head = document.createElement('div');
+                    // Mix types: 1 daisy for every 2 roses
+                    if (i % 3 === 0) {
+                        head.className = 'daisy-b';
+                    } else {
+                        head.className = 'rose-b';
+                        if (i % 2 === 0) head.style.background = 'var(--rose-pink)';
+                    }
+                    
+                    stem.appendChild(head);
+                    fContainer.appendChild(stem);
+                    bouquet.appendChild(fContainer);
+                }
+
+                // Burst of extra background flowers
+                for (let i = 0; i < 60; i++) {
+                    setTimeout(() => createBgFlower(Math.random() * 95, Math.random() * 95), i * 15);
+                }
+            }, 400);
+        }
+    </script>
+</body>
+</html>
